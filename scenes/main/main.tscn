@@ -1,0 +1,141 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="Theme" path="res://themes/desert_theme.tres" id="2_theme"]
+
+[sub_resource type="Shader" id="paper_shader"]
+code = "shader_type canvas_item;
+uniform vec4 paper_color : source_color = vec4(0.96, 0.94, 0.9, 1.0);
+uniform float grain_intensity : hint_range(0, 0.05) = 0.02;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+void fragment() {
+    float grain = hash(UV * 1000.0 + vec2(TIME * 0.1, 0.0));
+    COLOR = paper_color + grain * grain_intensity;
+    COLOR.a = 1.0;
+}"
+
+[sub_resource type="ShaderMaterial" id="paper_material"]
+shader = SubResource("paper_shader")
+shader_parameter/paper_color = Color(0.96, 0.94, 0.9, 1)
+shader_parameter/grain_intensity = 0.02
+
+[node name="Main" type="Control"]
+script = ExtResource("1_main")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96, 0.94, 0.9, 1)
+material = SubResource("paper_material")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_right = -40
+offset_bottom = -40
+offset_left = 40
+offset_top = 40
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "РЎРІРµС‚ Р‘Р°СЃСЂС‹"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.1, 0.08, 0.05, 1)
+
+[node name="StageLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "РЎС‚Р°РґРёСЏ: РСЃРєР°С‚РµР»СЊ"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="NurLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "РЎРІРµС‚: 0.0 / 100.0"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="MeditateButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "вњЁ РЎРѕР·РµСЂС†Р°С‚СЊ Р·РІС‘Р·РґС‹"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="AscendButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "вљЎ Р’РѕСЃС…РѕР¶РґРµРЅРёРµ"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="BlessingLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Р‘Р»Р°РіРѕСЃР»РѕРІРµРЅРёРµ: 0"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="ContentContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NavBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainButton" type="Button" parent="VBoxContainer/NavBar"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "вњЁ РЎРѕР·РµСЂС†Р°РЅРёРµ"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="AlembicButton" type="Button" parent="VBoxContainer/NavBar"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "вљ—пёЏ РђР»Р°РјР±РёРє"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="MuseumButton" type="Button" parent="VBoxContainer/NavBar"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "рџЏ›пёЏ РњСѓР·РµР№"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[node name="CaravansButton" type="Button" parent="VBoxContainer/NavBar"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "рџђ« РљР°СЂР°РІР°РЅС‹"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.17, 0.16, 0.15, 1)
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/MeditateButton" to="." method="_on_meditate_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/AscendButton" to="." method="_on_ascend_pressed"]
+[connection signal="pressed" from="VBoxContainer/NavBar/MainButton" to="." method="_show_main"]
+[connection signal="pressed" from="VBoxContainer/NavBar/AlembicButton" to="." method="_show_alembic"]
+[connection signal="pressed" from="VBoxContainer/NavBar/MuseumButton" to="." method="_show_museum"]
+[connection signal="pressed" from="VBoxContainer/NavBar/CaravansButton" to="." method="_show_caravans"]\n\n[node name="VisionPopup" parent="." instance=ExtResource("vision_popup")]

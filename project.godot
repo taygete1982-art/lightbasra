@@ -10,20 +10,26 @@ config_version=5
 
 [application]
 
-config/name="Свет Басры"
+config/name="РЎРІРµС‚ Р‘Р°СЃСЂС‹"
+run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*uid://cogtunrqiru84"
-SaveManager="*uid://b7bv40ntmfkok"
-TimeManager="*uid://0ay881hk40q"
+\nEventsManager="*res://scripts/EventsManager.gd"
+Global="*res://autoload/Global.gd"
+SaveManager="*res://autoload/SaveManager.gd"
+TimeManager="*res://autoload/TimeManager.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/copy-full-stack-trace/plugin.cfg", "res://addons/godot-copy-all-errors-main/addons/copy_all_errors/plugin.cfg")
 
 [physics]
 
